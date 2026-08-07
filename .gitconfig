@@ -1,0 +1,14 @@
+[include]
+    path = git/aliases.gitconfig
+[core]
+    pager = less -FRX
+[init]
+    defaultBranch = main
+[push]
+    autoSetupRemote = true
+[color]
+    ui = auto
+[fetch]
+    prune = true
+[rebase]
+    autosquash = true
