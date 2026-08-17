@@ -1,0 +1,56 @@
+[alias]
+    # status and navigation
+    st = status --short --branch
+    co = checkout
+    cob = checkout -b
+    sw = switch
+    swc = switch -c
+    br = branch --verbose --verbose
+    bra = branch --all --verbose --verbose
+    # log and archaeology
+    lg = log --graph --decorate --oneline --all
+    lgs = log --graph --decorate --oneline --stat
+    last = log -1 --stat
+    hist = log --pretty=format:'%h %ad %s%d' --date=short
+    who = shortlog --summary --numbered
+    find = log --all --oneline --grep
+    filelog = log --follow --stat --
+    # diff and show
+    df = diff --stat
+    dw = diff --word-diff
+    dc = diff --cached
+    show-file = show
+    # archive and release helpers
+    tags = tag --list --sort=-creatordate
+    releases = tag --list 'v*' --sort=-v:refname
+    archive-refs = !git for-each-ref --format='%(refname:short) %(creatordate:short)' refs/tags refs/heads
+    packed = count-objects -vH
+    objects = rev-list --objects --all
+    recent = for-each-ref --sort=-committerdate --format='%(refname:short) %(committerdate:short)' refs/heads refs/tags
+    # worktrees and staging
+    wt = worktree list
+    wta = worktree add
+    aa = add --all
+    ap = add --patch
+    unstage = reset HEAD --
+    # commits
+    cm = commit -m
+    ca = commit --amend --no-edit
+    # remotes and guard
+    rv = remote -v
+    pushf = !bash bin/git-guard.sh
+    guard = !bash bin/git-guard.sh --dry-run
+    gone = !git fetch --prune && git branch --verbose --verbose
+    # stash and notes
+    sl = stash list
+    sp = stash pop
+    ss = stash push -m
+    notes = notes --list
+    # describe and cleanup
+    desc = describe --tags --always --dirty
+    cleanx = clean -xdn
+    cleanX = clean -xdf
+    ignored = ls-files --others --ignored --exclude-standard
+    # bisect
+    bad = bisect bad
+    good = bisect good
