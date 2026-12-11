@@ -53,7 +53,6 @@ expect_status "help exits zero" 0 "$GUARD" --help
 expect_output "help prints usage" "Usage: git-guard.sh" "$GUARD" --help
 expect_status "unknown argument fails" 1 "$GUARD" --bogus
 
-mkdir -p "$TMP/empty"
 expect_status "outside repo fails" 1 run_in_dir "$TMP/empty" "$GUARD"
 
 git init --bare "$TMP/remote.git" >/dev/null 2>&1
@@ -64,6 +63,7 @@ expect_status "protected branch fails" 1 run_in_dir "$TMP/work" "$GUARD" --branc
 git -C "$TMP/work" symbolic-ref HEAD refs/heads/topic/archive
 git -C "$TMP/work" remote add origin "$TMP/remote.git"
 expect_status "missing remote branch fails" 1 run_in_dir "$TMP/work" "$GUARD" --branch topic/archive --remote origin
+expect_output "unknown remote message" "unknown remote: backup" run_in_dir "$TMP/work" "$GUARD" --branch topic/archive --remote backup
 expect_output "dry run reports missing branch" "remote branch missing" run_in_dir "$TMP/work" "$GUARD" --branch topic/archive --remote origin
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
